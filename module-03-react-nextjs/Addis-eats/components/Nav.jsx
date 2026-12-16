@@ -31,6 +31,7 @@ export default function Nav() {
         {/* Desktop links */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }} className="nav-links">
           <Link href="/menu" style={active('/menu')}>Menu</Link>
+          <Link href="/restaurants" style={active('/restaurants')}>Restaurants</Link>
           {session && <Link href="/favorites" style={active('/favorites')}>Favourites</Link>}
           {session && <Link href="/orders" style={active('/orders')}>Orders</Link>}
           {session?.role === 'staff' && (
@@ -82,6 +83,7 @@ export default function Nav() {
         <div style={{ background: '#fff', borderTop: '1px solid var(--color-border)', padding: '1rem' }} className="mobile-menu">
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             <Link href="/menu" onClick={() => setMenuOpen(false)}>Menu</Link>
+            <Link href="/restaurants" onClick={() => setMenuOpen(false)}>Restaurants</Link>
             {session && <Link href="/favorites" onClick={() => setMenuOpen(false)}>Favourites</Link>}
             {session && <Link href="/orders" onClick={() => setMenuOpen(false)}>Orders</Link>}
             {session?.role === 'staff' && (
